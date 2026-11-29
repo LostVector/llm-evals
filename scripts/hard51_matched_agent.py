@@ -125,7 +125,11 @@ class Hard51MatchedAgent(HostMiniSweAgent):
         cwd = facts["CWD"]
         os_name, release, machine = facts["UNAME"].split()
         started = time.monotonic()
-        deadline = started + PROTOCOL["agent_wall_guard_seconds"]
+        standard_guard = PROTOCOL["agent_wall_guard_seconds"]
+        guard = int(os.environ.get("HARD51_AGENT_WALL_GUARD_SECONDS", standard_guard))
+        if not standard_guard <= guard <= 24 * 3600:
+            raise ValueError("HARD-51 wall guard must be between the standard guard and 24 hours")
+        deadline = started + guard
         sandbox = GuardedSandbox(
             environment, asyncio.get_running_loop(), cwd=cwd,
             env=profile["environment"]["env"], timeout=60, deadline=deadline,
@@ -152,6 +156,7 @@ class Hard51MatchedAgent(HostMiniSweAgent):
             finally:
                 (self.logs_dir / "budget.json").write_text(json.dumps({
                     "protocol": PROTOCOL["id"], "exit_status": outcome,
+                    "agent_wall_guard_seconds": guard,
                     "agent_wall_seconds": time.monotonic() - started,
                     "n_calls": len(model.requests), "completion_tokens": model.completion_tokens,
                     "requests": model.requests,
