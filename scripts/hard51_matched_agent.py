@@ -19,6 +19,7 @@ from litellm import BadRequestError
 from minisweagent.agents.default import DefaultAgent
 from minisweagent.exceptions import LimitsExceeded, TimeExceeded
 from minisweagent.models.litellm_model import LitellmModel
+from openai import OpenAI
 import yaml
 
 
@@ -34,9 +35,10 @@ class MatchedModel(LitellmModel):
     # A failed request may have consumed unreported work. Leave it as an infrastructure failure.
     abort_exceptions = [Exception, KeyboardInterrupt]
 
-    def __init__(self, deadline, **kwargs):
+    def __init__(self, deadline, client, **kwargs):
         super().__init__(**kwargs)
         self.deadline = deadline
+        self.client = client
         self.requests = []
         self.completion_tokens = 0
 
@@ -52,7 +54,7 @@ class MatchedModel(LitellmModel):
         cap = min(remaining, PROTOCOL["max_completion_tokens_per_call"])
         try:
             response = super()._query(messages, **(kwargs | {
-                "max_tokens": cap, "timeout": time_left, "num_retries": 0,
+                "max_tokens": cap, "timeout": time_left, "num_retries": 0, "client": self.client,
             }))
         except Exception as error:
             if time.monotonic() >= self.deadline - 1:
@@ -136,21 +138,24 @@ class Hard51MatchedAgent(HostMiniSweAgent):
             allowed_openai_params=["reasoning_effort"],
             reasoning_effort=PROTOCOL["reasoning_effort"],
         )
-        model = MatchedModel(deadline, model_name=self.model_name, **profile["model"])
         self.logs_dir.mkdir(parents=True, exist_ok=True)
-        agent = DefaultAgent(model, sandbox, output_path=self.logs_dir / "mini-swe-agent.trajectory.json",
-                             **(profile["agent"] | {"step_limit": 0, "cost_limit": 0}))
         outcome = "InfrastructureError"
-        try:
-            result = await asyncio.to_thread(agent.run, instruction)
-            outcome = result["exit_status"]
-        finally:
-            (self.logs_dir / "budget.json").write_text(json.dumps({
-                "protocol": PROTOCOL["id"], "exit_status": outcome,
-                "agent_wall_seconds": time.monotonic() - started,
-                "n_calls": len(model.requests), "completion_tokens": model.completion_tokens,
-                "requests": model.requests,
-            }, indent=2) + "\n")
+        # LiteLLM keys its default client cache by timeout. A task-owned client
+        # keeps the pool bounded as the per-call deadline changes.
+        with OpenAI(base_url=profile["model"]["model_kwargs"]["api_base"]) as client:
+            model = MatchedModel(deadline, client, model_name=self.model_name, **profile["model"])
+            agent = DefaultAgent(model, sandbox, output_path=self.logs_dir / "mini-swe-agent.trajectory.json",
+                                 **(profile["agent"] | {"step_limit": 0, "cost_limit": 0}))
+            try:
+                result = await asyncio.to_thread(agent.run, instruction)
+                outcome = result["exit_status"]
+            finally:
+                (self.logs_dir / "budget.json").write_text(json.dumps({
+                    "protocol": PROTOCOL["id"], "exit_status": outcome,
+                    "agent_wall_seconds": time.monotonic() - started,
+                    "n_calls": len(model.requests), "completion_tokens": model.completion_tokens,
+                    "requests": model.requests,
+                }, indent=2) + "\n")
         repository = shlex.quote(cwd)
         remote_patch = f"/tmp/hard51-{token_hex(8)}.patch"
         patch = await environment.exec(command=(
