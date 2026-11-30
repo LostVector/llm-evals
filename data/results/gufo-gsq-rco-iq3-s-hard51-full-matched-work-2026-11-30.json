@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "gufo-gsq-rco-iq3-s-hard51-full-matched-work-2026-11-30",
+  "kind": "local",
+  "observed_at": "2026-11-30",
+  "model": {
+    "name": "Qwen3.8-Flash-Next",
+    "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+    "quantization": "GSQ-RCO IQ3_S",
+    "artifact": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "artifact_sha256": "4c1eb2ceb4915e1192f4f386021897bde56a97f40a0bb78bb86465e0f7d2aca3",
+    "artifact_parts": [
+      {
+        "filename": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+        "sha256": "4c1eb2ceb4915e1192f4f386021897bde56a97f40a0bb78bb86465e0f7d2aca3"
+      },
+      {
+        "filename": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
+        "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113"
+      }
+    ]
+  },
+  "benchmark": {
+    "name": "SWE-bench Pro V2 HARD-51",
+    "revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+    "split": "All 51 tasks, local matched-work protocol",
+    "task_set": "sha256:6e35e84708a26443e1746ae928940555a3188654c90f3a2eb691f4f699482bd1"
+  },
+  "metric": {
+    "name": "task_resolution",
+    "value": 0.8431372549019608,
+    "unit": "fraction",
+    "direction": "higher",
+    "n": 51
+  },
+  "protocol": {
+    "harness": "mini-SWE-agent 2.4.6, Harbor 0.25.0 and upstream pristine verifier",
+    "harness_revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+    "config": {
+      "comparison_group": "hard51-full-matched-work-v1",
+      "protocol_id": "swe-bench-pro-v2-hard51-matched-work-v1",
+      "protocol_file": "protocols/hard51-matched-work.json",
+      "reasoning_effort_requested": "high",
+      "max_model_calls_per_task": 128,
+      "max_completion_tokens_per_task": 150000,
+      "max_completion_tokens_per_call": 16384,
+      "agent_wall_guard_seconds": 21600,
+      "attempts_per_task": 1,
+      "reused_maintenance_trials": 12,
+      "first_expansion_trials": 19,
+      "final_expansion_trials": 20,
+      "prior_score": "https://github.com/LostVector/llm-evals/blob/main/docs/analysis/hard51-maintenance-12.md",
+      "final_expansion_native_x86_trials": 20,
+      "final_expansion_workers": 3
+    },
+    "backend": "Gufo",
+    "backend_revision": "development (unknown)",
+    "hardware": "AMD Ryzen AI Max+ 395 with Radeon 8060S, 128 GB shared memory class"
+  },
+  "provenance": {
+    "type": "measured",
+    "location": "https://github.com/LostVector/llm-evals/blob/main/data/results/gufo-gsq-rco-iq3-s-hard51-full-matched-work-2026-11-30.json",
+    "retrieved_at": "2026-11-30",
+    "notes": "All 51 retained patches were replayed with the pinned verifier under the local matched-work protocol."
+  },
+  "measurements": {
+    "completed": 51,
+    "total": 51,
+    "correct": 43,
+    "outcomes": {
+      "Submitted": 50,
+      "CompletionTokenLimit": 1
+    },
+    "completion_tokens": 3217419,
+    "model_calls": 3731,
+    "wall_guard_trials": 0,
+    "verifier_timeout_tasks": 0,
+    "cohorts": {
+      "maintenance": {
+        "correct": 10,
+        "n": 12
+      },
+      "first_expansion": {
+        "correct": 15,
+        "n": 19
+      },
+      "final_expansion": {
+        "correct": 18,
+        "n": 20
+      }
+    },
+    "artifact_fingerprints": [
+      {
+        "task": "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+        "patch": "5c52f4d62e24232486e118f6fc1264b29c470a404f0c21d6648fac70572076b9"
+      },
+      {
+        "task": "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf",
+        "patch": "a9c788cd3fff416ea9aa7a3c57421dcdcbeb820c6ac2207f60d767f64644f77b"
+      },
+      {
+        "task": "instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86",
+        "patch": "13478b6bca16e0e4037b8b9a28c172cc407aaf7a20512494f218dbcb18b216ae"
+      },
+      {
+        "task": "instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2",
+        "patch": "d7ee0a49d9ccdaad1a59c654f3e4290ab6270016bf938cdd71a4af7e1e123887"
+      },
+      {
+        "task": "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59",
+        "patch": "e5812ef4b3d03b6c15dbb186edde35239128ebc91ad1b0bbab210e2b0f2ea5ac"
+      },
+      {
+        "task": "instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59",
+        "patch": "46fa2ba8c84da876fe4044eb433891b056c17a0dce443008d809833775c3a2ff"
+      },
+      {
+        "task": "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+        "patch": "73226706d4a96aa814cf73eb40da0217add80038b7236055333a64ae501e24c5"
+      },
+      {
+        "task": "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86",
+        "patch": "4ee413afdde2e4e1029e8139ac661ec30e54886aa6b643fecbe5a1e0deca2a60"
+      },
+      {
+        "task": "instance_ansible__ansible-e9e6001263f51103e96e58ad382660df0f3d0e39-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+        "patch": "8c1c1d35b9646948c9f674f224bffbf0f6c7a65fcbb6ed973d196fb4560976d8"
+      },
+      {
+        "task": "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan",
+        "patch": "8eac90fa3701788eb897bde84e904556053e96c0485b7ff48a50ed59971d14a4"
+      },
+      {
+        "task": "instance_element-hq__element-web-66d0b318bc6fee0d17b54c1781d6ab5d5d323135-vnan",
+        "patch": "32c80e3506fe71401b47b9bcc9d1c77d13fee74596f8faa4bfa4ead6e3fde35e"
+      },
+      {
+        "task": "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan",
+        "patch": "72d1a2eec05b0bb302785ac17b0ef5bca40f69c61016e0e0840210e4192458c3"
+      },
+      {
+        "task": "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan",
+        "patch": "34f97fa436ccf5471992c7a1432d6de1701d16ba5fdf04fc50dc039e68f197c3"
+      },
+      {
+        "task": "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3",
+        "patch": "09246868dadd745e11bd661b3a454b823f6340ba7916ec1573bd435ac8ce0463"
+      },
+      {
+        "task": "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8",
+        "patch": "96b8cf9186027c6b323cd1f437447c9fa1df44f8505171b2202b633a64869771"
+      },
+      {
+        "task": "instance_flipt-io__flipt-524f277313606f8cd29b299617d6565c01642e15",
+        "patch": "34699687214076d012657676aa4f5b012065c82ebfbef1fabf9fdafa1e37e90f"
+      },
+      {
+        "task": "instance_flipt-io__flipt-c1728053367c753688f114ec26e703c8fdeda125",
+        "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "task": "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59",
+        "patch": "d4c93b39d3158c6cf0d03f8e54844f4a13c0d907aab68ad6d0feebe31b02dd87"
+      },
+      {
+        "task": "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+        "patch": "c01bc7625ba3f46e68f1199ca02b09fd2a2a7ef219a3ec8b3857823565fb7023"
+      },
+      {
+        "task": "instance_flipt-io__flipt-e2bd19dafa7166c96b082fb2a59eb54b4be0d778",
+        "patch": "8fc891c58d4b445cec94ce754edb623f447b659a6e3bb19fffa78414428de921"
+      },
+      {
+        "task": "instance_future-architect__vuls-5af1a227339e46c7abf3f2815e4c636a0c01098e",
+        "patch": "8a8d45f62124e1d0beba74641623c30f0552c9f8113f393d247e66bccbd8bd66"
+      },
+      {
+        "task": "instance_future-architect__vuls-ca3f6b1dbf2cd24d1537bfda43e788443ce03a0c",
+        "patch": "68d581625055c9a2152ced6d0eb0be08c5352e42521d9af543e5b803040b983f"
+      },
+      {
+        "task": "instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5",
+        "patch": "3a7fa096c038dae5edbd1480b719006d940ba6715fa917be3803c5bffe4d8d59"
+      },
+      {
+        "task": "instance_future-architect__vuls-ef2be3d6ea4c0a13674aaab08b182eca4e2b9a17-v264a82e2f4818e30f5a25e4da53b27ba119f62b5",
+        "patch": "52a2d43d1f168c473045306878b9011b79c0fd97572d9b3315fb51c5cb2821a0"
+      },
+      {
+        "task": "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037",
+        "patch": "a76148f01eb103c81db3049e1ef6aba28f9f1bcb6fc3067e51fee368b1b607c4"
+      },
+      {
+        "task": "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+        "patch": "44c93c4dc60bc47ee518fd2faa0f08cd63061bcabc34abf413ebe44c134537c2"
+      },
+      {
+        "task": "instance_gravitational__teleport-65438e6e44b6ce51458d09b7bb028a2797cfb0ea-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+        "patch": "be7e12ae6f58a265ddfd2178e2bddc84edb79d686bc406a088109a3f10332693"
+      },
+      {
+        "task": "instance_gravitational__teleport-7744f72c6eb631791434b648ba41083b5f6d2278-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+        "patch": "151ba1f14bca023c7ecc8afd3e3d9d209614888d3ac3a0cc2d638958fa386ff3"
+      },
+      {
+        "task": "instance_gravitational__teleport-eda668c30d9d3b56d9c69197b120b01013611186",
+        "patch": "f4f8f000e59537e1af56e92a7fe9f2754076c018f4c28fcc83df6eba22d20199"
+      },
+      {
+        "task": "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12",
+        "patch": "0311a219f3ba50e88c47e27fbaed5596efde51a091b0c6fbed7cd768187e8510"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+        "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+        "patch": "dd1787275927ddc99692a0f3d4dffdc4343a154d15ea895950b8c742bf659a48"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+        "patch": "637db56165c724253a71cea8cf3e7973afc5e6b80ad9911ef585a8d8ea4b9965"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6",
+        "patch": "c6473539ead82ff8a0a7a57ff27dcca3a7badb4576998aeae53b869e3d84343f"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+        "patch": "51823f0fd0aa72dbdbb670cb3f8bb856b1f2db949620cc381ab7c61a86aa1dc4"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+        "patch": "d64b5e75b9f355ed6a8501fa9c45522469efeafd2ce5d7a1e11e06b6092475cf"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+        "patch": "02bd6634adecec22b5f991228887087f50a1912f05e16d8aa6a825eea46462a4"
+      },
+      {
+        "task": "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+        "patch": "a60473efa855fa0e06f3c9b8605eddabc6373465cce97b4521b839d529a70ef5"
+      },
+      {
+        "task": "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84",
+        "patch": "dc409c64a2565041d77aa24f88a2d99f7f24353956a52fbab246ca961066adbb"
+      },
+      {
+        "task": "instance_navidrome__navidrome-874b17b8f614056df0ef021b5d4f977341084185",
+        "patch": "4ee288743ae99504856c81f21f8a820e0be453cbe2754dc5ca7faf0ca7b3d189"
+      },
+      {
+        "task": "instance_navidrome__navidrome-bf2bcb12799b21069f137749e0c331f761d1f693",
+        "patch": "7189af7fc59825be4fe62a101491ce9bf79a210e3e926d6595e679929c5860d4"
+      },
+      {
+        "task": "instance_protonmail__webclients-08bb09914d0d37b0cd6376d4cab5b77728a43e7b",
+        "patch": "79a97b7d12bfe35a9bb3e4fc902fabdb21b0314d0db8349f33878970f05adbcc"
+      },
+      {
+        "task": "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+        "patch": "1821a0d0a98a7118fa14dfb079f9680175a4fa75dbd2f074d6649ddc540a9902"
+      },
+      {
+        "task": "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116",
+        "patch": "09dca3e84d8bec8ee41bb7d210c8d71e8b44685c095a4c1e1047ef726777e927"
+      },
+      {
+        "task": "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c",
+        "patch": "46089b0924d913fb02d0fd9b2bb1a6926dfb22969c6edbe353fa4e35310ad94e"
+      },
+      {
+        "task": "instance_protonmail__webclients-e65cc5f33719e02e1c378146fb981d27bc24bdf4",
+        "patch": "c57aa77f548622978f700df4ebfd1de3ed87ebfcb41d96435aa7369c28d1d06b"
+      },
+      {
+        "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+        "patch": "3b83a2aa05a46aa5f54c6a97a50e73b729250135da6f19ceb2fe371d5aa20a73"
+      },
+      {
+        "task": "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+        "patch": "a0833332d2c071a10234c70d030e951fe8c7be7e81e2534799f1bae4eff11ea2"
+      },
+      {
+        "task": "instance_qutebrowser__qutebrowser-deeb15d6f009b3ca0c3bd503a7cef07462bd16b4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+        "patch": "77b673f1744a2b707d4620beb6b81222901cda44e99cfa9de67de938af24f322"
+      },
+      {
+        "task": "instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a",
+        "patch": "cb57fd8f190a1aea480a834d898e5f0a2578db25f10cc0653ce3f473ea7ebf73"
+      },
+      {
+        "task": "instance_tutao__tutanota-f373ac3808deefce8183dad8d16729839cc330c1-v2939aa9f4356f0dc9f523ee5ce19d09e08ab979b",
+        "patch": "7eee3c511a78a65e284e01fe77b4c792ed84c105e4d133783195ef83a9fbd535"
+      }
+    ]
+  },
+  "notes": "All 51 official HARD tasks with fixed local model-call and completion-token limits. Phases used pinned artifacts and shared verifier criteria, with concurrency and execution differences recorded by phase. Scale\u2019s published leaderboard uses a different deadline protocol."
+}
