@@ -8,6 +8,7 @@ const wallGuardLabel = r => {
   const count = r.measurements?.outcomes?.WallGuard;
   return count ? `${count} ${count === 1 ? 'task' : 'tasks'} hit wall guard` : '';
 };
+const usesExtendedGuard = r => r.protocol.config?.wall_guard_seconds_by_phase?.final_expansion > 21600;
 const safeURL = value => { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; } };
 function scoreElement(record, className) {
   const href = safeURL(record.provenance.location);
@@ -43,6 +44,7 @@ function renderSuite(records) {
         result.append(scoreElement(record), node('small', record.protocol.backend));
         const guard = wallGuardLabel(record);
         if (guard) result.append(node('small', guard));
+        if (usesExtendedGuard(record)) result.append(node('small', '18 h expansion guard'));
         cell.append(result);
       }
       tr.append(cell);
@@ -55,7 +57,7 @@ function tracks() {
   $('include-context').checked = false;
   const records = visibleRows().filter(r => r.benchmark.name === $('benchmark').value);
   const groups = new Map(records.map(r => [trackKey(r), r]));
-  $('track').replaceChildren(...[...groups].sort((a,b) => a[1].metric.name.localeCompare(b[1].metric.name)).map(([key,r]) => option(key, `${r.benchmark.revision} · ${r.benchmark.task_set} · ${r.metric.name} (${r.metric.unit})`)));
+  $('track').replaceChildren(...[...groups].sort((a,b) => a[1].metric.name.localeCompare(b[1].metric.name)).map(([key,r]) => option(key, `${r.benchmark.revision} · ${r.benchmark.task_set} · ${r.metric.name} (${r.metric.unit})${usesExtendedGuard(r) ? ' · 18 h expansion guard' : ''}`)));
   const primary=data.reference_policy.primary_metric;
   if ($('benchmark').value===primary.benchmark) {
     const preferred=[...groups].find(([,r])=>r.benchmark.revision===primary.preferred_reference.revision && r.benchmark.task_set===primary.preferred_reference.task_set && r.metric.name===primary.preferred_reference.metric);

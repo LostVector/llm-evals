@@ -44,7 +44,8 @@ const Comparison = (() => {
     {name: 'SWE-bench Pro V2 HARD-51', label: 'Repository work (12)', group: 'hard51-maintenance-12-v1', n: 12},
     {name: 'GPQA Diamond', label: 'Science regression (198)', group: 'gpqa-diamond-198', n: 198},
     {name: 'HLE-Diamond', label: 'HLE text pilot (40)', group: 'hle-diamond-text-pilot-v1', n: 40},
-    {name: 'SWE-bench Pro V2 HARD-51', label: 'Repository work (51)', group: 'hard51-full-matched-work-v1', n: 51},
+    {name: 'SWE-bench Pro V2 HARD-51', label: 'Repository work (51)', group: 'hard51-full-matched-work-v1',
+      alternateGroup: 'hard51-full-matched-work-extended-wall-guard-v1', n: 51},
   ];
   const suiteLineup = [
     ['Qwen3.8-Flash-Next', 'Halogen v2 native HGN'],
@@ -59,7 +60,8 @@ const Comparison = (() => {
       model, quant,
       cells: suiteTracks.map(track => local.filter(r =>
         r.model.name === model && r.model.quantization === quant &&
-        r.benchmark.name === track.name && contextGroup(r) === track.group &&
+        r.benchmark.name === track.name &&
+        (contextGroup(r) === track.group || (track.alternateGroup && contextGroup(r) === track.alternateGroup)) &&
         r.metric.n === track.n && r.measurements?.completed === track.n &&
         r.measurements?.total === track.n)),
     }));
